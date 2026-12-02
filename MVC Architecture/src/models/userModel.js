@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-    name : String,
+    username : String,
     age : Number,
     email : {
         type : String,

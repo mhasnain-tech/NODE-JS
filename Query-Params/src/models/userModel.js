@@ -13,7 +13,9 @@ const userSchema  = new mongoose.Schema({
         required : true,
         minLength : [6 , "Password must be 6 chracters long!"]
     },
-    about : String
+    about : String,
+},{
+    timestamps : true
 })
 
 const User = mongoose.model("users" , userSchema)

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: lato;
+    src: url(../Lato/Lato-BlackItalic.ttf);
+}
+
+*{
+    font-family: lato;
+}

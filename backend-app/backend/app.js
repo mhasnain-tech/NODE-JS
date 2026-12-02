@@ -1,0 +1,22 @@
+import express from "express";
+import dotenv from "dotenv";
+import { authRoutes } from "./routes/authRoutes.js";
+import connectDB from "./db/connectDB.js";
+import cors from "cors"
+
+dotenv.config()
+const app = express();
+const PORT = process.env.PORT
+
+// middleware 
+app.use(cors("*"))
+app.use(express.json());
+
+
+// routes || api
+app.use("/api/auth" , authRoutes)
+
+app.listen(PORT , () => {
+    console.log(`Server Is Listening on Port ${PORT}`);
+    connectDB()
+})

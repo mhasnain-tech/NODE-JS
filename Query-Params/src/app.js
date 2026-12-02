@@ -4,6 +4,7 @@ import dotenv from "dotenv"
 import cors from "cors"
 import authRoutes from './routes/authRoutes.js';
 import { getAllUsersController } from './controllers/authController.js';
+import userRoutes from './routes/userRoutes.js';
 
 dotenv.config()
 const app = express();
@@ -21,7 +22,7 @@ app.get("/api/health" , (req,res) => {
 
 // routes 
 app.use("/api/auth" , authRoutes)
-app.use("/api/auth" , getAllUsersController)
+app.use("/api/users" , userRoutes)
 
 
 app.listen(PORT , () => {
