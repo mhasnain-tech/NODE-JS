@@ -18,7 +18,7 @@ const Signup = () => {
     e.preventDefault()
     try {
       const API = import.meta.env.VITE_BASE_URL || "http://localhost:5500"
-      const data = await fetch(`http://${API}/api/auth/signup` , {
+      const data = await fetch(`${API}/api/auth/signup` , {
         method : "POST",
         headers : {
           "Content-Type" : "application/json"

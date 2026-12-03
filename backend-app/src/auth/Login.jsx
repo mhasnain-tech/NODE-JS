@@ -21,7 +21,7 @@ console.log(form);
    try {
     const API = import.meta.env.VITE_BASE_URL || "http://localhost:5500"
 
-    const response  = await fetch(`http://${API}/api/auth/login` , {
+    const response  = await fetch(`${API}/api/auth/login` , {
       method : 'POST',
       headers : {
         'Content-Type' : "application/json"
