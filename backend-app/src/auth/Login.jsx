@@ -19,7 +19,9 @@ console.log(form);
    const handleSubmit = async (e) => {
     e.preventDefault()
    try {
-    const response  = await fetch("http://localhost:5500/api/auth/login" , {
+    const API = import.meta.env.VITE_BASE_URL || "http://localhost:5500"
+
+    const response  = await fetch(`http://${API}/api/auth/login` , {
       method : 'POST',
       headers : {
         'Content-Type' : "application/json"
