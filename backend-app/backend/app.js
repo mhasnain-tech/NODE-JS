@@ -20,7 +20,7 @@ const corsOptions = {
     credentials: true
   };
 
-  
+
   // 2. Preflight OPTIONS requests ko foran jawab dene ke liye
 app.use(cors(corsOptions));
 app.options('/{*splat}', cors(corsOptions));
@@ -41,3 +41,6 @@ app.listen(PORT , () => {
     console.log(`Server Is Listening on Port ${PORT}`);
     connectDB()
 })
+
+
+module.exports = app;
