@@ -10,11 +10,20 @@ const PORT = process.env.PORT
 
 // middleware 
 
-app.use(cors({
-  origin: true, // Yeh har origin (localhost aur saare Vercel preview links) ko automatic allow kar dega
-  credentials: true
-}));
+const corsOptions = {
+    origin: [
+      'http://localhost:5173',
+      'https://vercel.app'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+  };
 
+  
+  // 2. Preflight OPTIONS requests ko foran jawab dene ke liye
+app.use(cors(corsOptions));
+app.options('/{*splat}', cors(corsOptions));
 app.use(express.json());
 
 
