@@ -17,7 +17,10 @@ const Signup = () => {
    const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const API = import.meta.env.VITE_BASE_URL || "http://localhost:5500"
+      
+      
+      const rawUrl = import.meta.env.VITE_BASE_URL || "http://localhost:5500"
+      const API = rawUrl.replace(/\/+$/, ''); 
       const data = await fetch(`${API}/api/auth/signup` , {
         method : "POST",
         headers : {
