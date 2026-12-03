@@ -9,7 +9,12 @@ const app = express();
 const PORT = process.env.PORT
 
 // middleware 
-app.use(cors("*"))
+
+app.use(cors({
+  origin: true, // Yeh har origin (localhost aur saare Vercel preview links) ko automatic allow kar dega
+  credentials: true
+}));
+
 app.use(express.json());
 
 
