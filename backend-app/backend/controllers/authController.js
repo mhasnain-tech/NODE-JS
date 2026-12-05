@@ -1,5 +1,6 @@
 import User from "../models/userModel.js";
 import jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
 const signupController = async(req, res) => {
   try {
     const userData = req.body;
@@ -9,25 +10,40 @@ const signupController = async(req, res) => {
             message :"All Fields are Required!"
         })
     }
-    const user = new User(userData);
-    if(user){
-   await user.save()
-    }
+
+    bcrypt.genSalt(12, function(err, salt) {
+      bcrypt.hash(userData.password, salt, async function(err, hash) {
+          // Store hash in your password DB.
+          const user = new User(userData);
+          if(user){
+            user.password = hash
+         await user.save()
+           res.status(200).json({
+            status : "true",
+            message : "User Signup Successfully!"
+           })
+          }
+
+          console.log("hash", hash )
+      });
+  });
+  
+
     
-    const token = jwt.sign(
-      {
-        id: user._id,
-        email: user.email,
-      },
-      process.env.JWT_SECRET_KEY
-    );
+    // const token = jwt.sign(
+    //   {
+    //     id: user._id,
+    //     email: user.email,
+    //   },
+    //   process.env.JWT_SECRET_KEY
+    // );
     
     // 2. Response mein token bhi bhejo
-    res.status(200).json({
-      status: "true",
-      message: "User Signup Successfully!",
-      token: token, // <-- Yeh add karo
-    });
+    // res.status(200).json({
+    //   status: "true",
+    //   message: "User Signup Successfully!",
+    //   token: token, // <-- Yeh add karo
+    // });
 
   } catch (error) {
    
@@ -44,10 +60,10 @@ const signupController = async(req, res) => {
 const loginController = async(req,res) => {
  try {
   const {email , password} = req.body;
-  console.log(email);
+  // console.log(email);
   
      const user = await User.findOne({email : email});
-     console.log("User ---->",user);
+    //  console.log("User ---->",user);
 
      if (!user) {
       return res.status(404).json({
@@ -56,35 +72,55 @@ const loginController = async(req,res) => {
       });
     }
 
-    if (user.password !== password) {
-      return res.status(400).json({
-        status: "false",
-        message: "invalid credientials",
-      });
-    }
+    // if (user.password !== password) {
+    //   return res.status(400).json({
+    //     status: "false",
+    //     message: "invalid credientials password!",
+    //   });
+    // }
 
-    if (user.email !== email) {
-      return res.status(400).json({
-        status: "false",
-        message: "invalid credientials",
-      });
-    }
+    // if (user.email !== email) {
+    //   return res.status(400).json({
+    //     status: "false",
+    //     message: "invalid credientials",
+    //   });
+    // }
 
-    const token = jwt.sign(
-      {
-       id: user._id,
-       email : user.email
-      },
-     process.env.JWT_SECRET_KEY,
-      // { expiresIn: 60 * 60 }
-    );
+    bcrypt.compare(password, user.password, function(err, result) {
+      // result == true
+      if(result){
+        console.log("Chal gya.. ")
+        res.status(400).json({
+          status: "true",
+          message: "User Login Successfully",
+        });
+      }else{
+        console.log("Else chala bcrypt nhi ");
+         res.status(400).json({
+              status: "false",
+              message: "invalid credientials password!",
+            });
+      }
+  });
 
-    res.status(200).json({
-      status: "true",
-      message: "user logged in successfully",
-      token : token
-    });
-     
+    // const token = jwt.sign(
+    //   {
+    //    id: user._id,
+    //    email : user.email
+    //   },
+    //  process.env.JWT_SECRET_KEY,
+    //   // { expiresIn: 60 * 60 }
+    // );
+
+    // res.status(200).json({
+    //   status: "true",
+    //   message: "user logged in successfully",
+    //   token : token
+    // });
+
+    
+    // res.status(200).send("User Loggedin Successfully!");
+    
  } catch (error) {
   console.log(error.message);
   
