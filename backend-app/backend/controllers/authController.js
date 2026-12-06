@@ -1,6 +1,13 @@
 import User from "../models/userModel.js";
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
+import { sendEmailOTP } from "../service/email.js";
+import { v4 as uuidv4 } from 'uuid';
+import dotenv from "dotenv"
+
+
+dotenv.config()
+
 const signupController = async(req, res) => {
   try {
     const userData = req.body;
@@ -18,13 +25,21 @@ const signupController = async(req, res) => {
           if(user){
             user.password = hash
          await user.save()
+
+        const otp = uuidv4().slice(0,4);
+        console.log("otp" , otp);
+        
+
+
+        sendEmailOTP(userData.email,otp)
+
            res.status(200).json({
             status : "true",
             message : "User Signup Successfully!"
            })
           }
 
-          console.log("hash", hash )
+          // console.log("hash", hash )
       });
   });
   
