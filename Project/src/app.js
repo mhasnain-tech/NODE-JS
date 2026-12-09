@@ -34,33 +34,67 @@
 
 // REPEAT 
 
+// import express from 'express';
+// import { authRoutes } from './routes/authRoutes.js';
+// import { userRoutes } from './routes/userRoutes.js';
+// import { errorMiddleWare } from './middleware/middleware.js';
+// import connectDB from './db/connectDB.js';
+
+
+// const app = express();
+// const PORT = process.env.PORT || 3000;
+
+
+// // middleWare 
+// app.use(express.json());
+
+
+// // user routes 
+// app.use("/api/users" , userRoutes)
+
+
+// // auth routes 
+// app.use("/api/auth" , authRoutes) 
+
+
+// app.listen(PORT , () => {
+//     console.log(`Server is listening on Port ${PORT}`);
+//     connectDB()
+// })
+
+
+// app.use(errorMiddleWare)
+
+
+
+
+
 import express from 'express';
-import { authRoutes } from './routes/authRoutes.js';
+import dotenv from 'dotenv';
 import { userRoutes } from './routes/userRoutes.js';
+import { authRoutes } from './routes/authRoutes.js';
 import { errorMiddleWare } from './middleware/middleware.js';
 import connectDB from './db/connectDB.js';
 
 
+
+dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT
 
-
-// middleWare 
 app.use(express.json());
 
 
 // user routes 
-app.use("/api/users" , userRoutes)
+app.use("/api/users", userRoutes)
 
+// auth Routes 
 
-// auth routes 
-app.use("/api/auth" , authRoutes) 
-
+app.use("/api/auth",authRoutes)
 
 app.listen(PORT , () => {
-    console.log(`Server is listening on Port ${PORT}`);
+    console.log(`Server is Listening on Port ${PORT}`);
     connectDB()
 })
-
 
 app.use(errorMiddleWare)

@@ -13,7 +13,7 @@
 
 
 import express from 'express';
-import { resendOtp, verifyOtp } from "../controllers/authController.js";
+import { forgotPassword, login, resendOtp, updatePassword, verifyOtp } from "../controllers/authController.js";
 
 
 const authRoutes = express.Router();
@@ -21,5 +21,8 @@ const authRoutes = express.Router();
 
 authRoutes.post("/resend-otp" , resendOtp);
 authRoutes.post("/verify-otp" , verifyOtp);
+authRoutes.post("/forgot-password" , forgotPassword);
+authRoutes.post("/update-password" , updatePassword);
+authRoutes.post("/login" , login);
 
 export {authRoutes}

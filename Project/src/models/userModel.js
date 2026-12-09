@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
     password : {
         type: String,
         required : true,
-        minLength : [8,"Password must be 8 chracters long!"]
+        minLength : [6,"Password must be 6 chracters long!"]
     },
     role : {
         type : String,
@@ -29,6 +29,12 @@ const userSchema = new mongoose.Schema({
     isEmailVerified : {
         type: Boolean,
         default : "false"
+    },
+    forForgotPassword:{
+      type : String
+    } ,
+    forgotPassword:{
+        type : String
     },
     age : Number,
 },{

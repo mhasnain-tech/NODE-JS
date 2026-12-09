@@ -14,12 +14,13 @@
 
 
 import express from 'express';
-import {userController} from '../controllers/userContoller.js'
+import {updateUser, userController} from '../controllers/userContoller.js'
 
 const userRoutes = express.Router();
 
 
 userRoutes.post("/signup" , userController)
+userRoutes.post("/" , updateUser)
 
 
 export {userRoutes}
