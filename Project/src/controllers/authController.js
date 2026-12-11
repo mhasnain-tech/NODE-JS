@@ -70,12 +70,17 @@ const login = async(req,res,next) => {
   try {
     const {email,password} = req.body;
     let token;
+
     if(!email || !password){
       throw new Error("All Feilds are Required!")
     }
   
     const user  = await User.findOne({email : email});
-
+    console.log("user --- >",user);
+    
+   if(!user){
+    throw new Error("User Not Found!")
+   }
    
    let isMatched =  await bcrypt.compare(password,user.password);
      

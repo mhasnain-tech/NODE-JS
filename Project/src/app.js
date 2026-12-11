@@ -75,7 +75,8 @@ import { userRoutes } from './routes/userRoutes.js';
 import { authRoutes } from './routes/authRoutes.js';
 import { errorMiddleWare } from './middleware/middleware.js';
 import connectDB from './db/connectDB.js';
-
+import { productRoutes } from './routes/productRoutes.js';
+import cors from 'cors'
 
 
 dotenv.config();
@@ -83,7 +84,7 @@ const app = express();
 const PORT = process.env.PORT
 
 app.use(express.json());
-
+app.use(cors())
 
 // user routes 
 app.use("/api/users", userRoutes)
@@ -92,9 +93,12 @@ app.use("/api/users", userRoutes)
 
 app.use("/api/auth",authRoutes)
 
-app.listen(PORT , () => {
-    console.log(`Server is Listening on Port ${PORT}`);
-    connectDB()
-})
+// product route 
+app.use("/api/products",productRoutes)
+
+// app.listen(PORT , () => {
+//     console.log(`Server is Listening on Port ${PORT}`);
+//     connectDB()
+// })
 
 app.use(errorMiddleWare)

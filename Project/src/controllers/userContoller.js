@@ -173,19 +173,37 @@ const userController = async (req,res,next) => {
 //  }
 // }
 
+// const updateUser = async (req,res,next) => {
+//     try {
+//         const body = req.body;
+//         const token = req.headers.authorization.split(" ")[1];
+//         // console.log(token)
+       
+//         if(!body){
+//             throw new Error("Update Something or add bro!")
+//         }
+  
+//         const decodedUser = jwt.verify(token,process.env.JWT_SECRET);
+       
+//         const user = await User.findByIdAndUpdate(decodedUser.id,body);
+//      user.password = await bcrypt.hash(body.password,12)
+//         await user.save()
+
+//         successRes(res,200,true,"User Updated Successfully!",undefined,null)
+
+//     } catch (error) {
+//         next(error.message)
+//     }
+// }
+
 const updateUser = async (req,res,next) => {
     try {
         const body = req.body;
-        const token = req.headers.authorization.split(" ")[1];
-        // console.log(token)
-       
-        if(!body){
-            throw new Error("Update Something or add bro!")
-        }
-  
-        const decodedUser = jwt.verify(token,process.env.JWT_SECRET);
-       
-        const user = await User.findByIdAndUpdate(decodedUser.id,body);
+        
+       if(!body){
+        throw new Error("Not Found !")
+       }
+        const user = await User.findByIdAndUpdate(req.user.id,body);
      user.password = await bcrypt.hash(body.password,12)
         await user.save()
 
@@ -196,4 +214,33 @@ const updateUser = async (req,res,next) => {
     }
 }
 
-export {userController,updateUser}
+
+const deleteUser = async(req,res,next) => {
+    try {
+        const currentUser = req.user;
+        console.log(currentUser);
+        
+        await User.findByIdAndDelete(currentUser.id)
+
+        successRes(res,200,true,"User Deleted Successfully!",undefined,null)
+    } catch (error) {
+        next(error.message)
+    }
+}
+const getMe = async(req,res,next) => {
+    try {
+        const currentUser = req.user;
+        console.log(currentUser);
+        
+        const me = await User.findOne({email : currentUser.email});
+    if(!me){
+        throw new Error("User Not Found!")
+    }
+         
+        successRes(res,200,true,"User Deleted Successfully!",me,null)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+export {userController,updateUser,deleteUser,getMe}
