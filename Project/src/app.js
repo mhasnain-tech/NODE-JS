@@ -106,3 +106,5 @@ app.use("/api/products",productRoutes)
 // })
 
 app.use(errorMiddleWare)
+
+export default app
